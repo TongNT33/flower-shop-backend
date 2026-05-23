@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+
+# Env files
+.env
+
+# SQLite (we can ignore the DB so we don't accidentally override production DB, but for initial deploy they might want it. Actually, for Railway with SQLite, they might want to commit an initial DB, or let database.py seed it. Since database.py seeds it automatically on startup, we SHOULD ignore the local DB file so we don't push local test data.)
+flower_shop.db
+flower_shop.db-wal
+flower_shop.db-shm

@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saturday for Sunday — ร้านดอกไม้ที่คุณออกแบบเอง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Sarabun:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #F5F0E8;
+      --sage: #8FAF7E;
+      --dark: #2C2520;
+      --muted: #7A7268;
+      --border: #E2DDD5;
+      --pink: #F0D6D6;
+      --green: #D6EBD6;
+      --lavender: #E8E0F0;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--dark);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 240, 232, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 221, 213, 0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      height: 72px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      color: var(--dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--dark);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--dark);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cart {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-cart:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-cart .badge {
+      background: var(--sage);
+      color: white;
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 85vh;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: rgba(143, 175, 126, 0.1);
+      color: var(--sage);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      font-weight: 500;
+      border: 1px solid rgba(143, 175, 126, 0.2);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 68px;
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      color: var(--dark);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 420px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 16px 32px;
+      border-radius: 99px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-dark:hover {
+      background: #403630;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      padding: 16px 32px;
+      border-radius: 99px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--dark);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    .float-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s;
+      animation: float 4s ease-in-out infinite alternate;
+    }
+
+    .float-card:nth-child(2) {
+      animation-delay: -1.5s;
+      align-self: flex-end;
+      width: 85%;
+    }
+
+    .float-card:nth-child(3) {
+      animation-delay: -3s;
+      align-self: center;
+      width: 95%;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .card-tag {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .card-prompt {
+      font-size: 15px;
+      color: var(--dark);
+      font-style: italic;
+    }
+
+    .card-result {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* SECTION */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 50px;
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(143, 175, 126, 0.3);
+    }
+
+    .product-thumb {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-thumb {
+      transform: scale(1.02);
+    }
+
+    .pt-pink {
+      background: linear-gradient(135deg, #F9E8E8, #F5D0D0);
+    }
+
+    .pt-yellow {
+      background: linear-gradient(135deg, #FDF5D6, #FAE8A0);
+    }
+
+    .pt-green {
+      background: linear-gradient(135deg, #E8F5E8, #C8E8C0);
+    }
+
+    .pt-lavender {
+      background: linear-gradient(135deg, #F0EAF8, #DDD0F0);
+    }
+
+    .pt-white {
+      background: linear-gradient(135deg, #F8F5F0, #EDE8E0);
+    }
+
+    .pt-gold {
+      background: linear-gradient(135deg, #FFF0D6, #FAD88A);
+    }
+
+    .badge-type {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 99px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .badge-ready {
+      background: rgba(245, 240, 232, 0.9);
+      color: var(--muted);
+    }
+
+    .badge-diy {
+      background: rgba(214, 235, 214, 0.9);
+      color: #2E6B2E;
+    }
+
+    .badge-ai {
+      background: rgba(232, 224, 240, 0.9);
+      color: #4A2E8A;
+    }
+
+    .product-info {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+
+    .product-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .product-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .add-btn {
+      background: white;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .product-card:hover .add-btn {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    /* AI DESIGNER */
+    .ai-wrapper {
+      background: white;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 300px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(240, 237, 232, 0.5));
+      z-index: 0;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .prompt-box {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16px;
+      color: var(--dark);
+      background: white;
+      resize: none;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prompt-textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 4px rgba(143, 175, 126, 0.1);
+    }
+
+    .prompt-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .prompt-chip {
+      font-size: 13px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      cursor: pointer;
+      background: white;
+      color: var(--muted);
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .prompt-chip:hover {
+      background: var(--green);
+      border-color: #A3CFA3;
+      color: #2E6B2E;
+      transform: translateY(-1px);
+    }
+
+    .budget-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      background: white;
+      padding: 12px 20px;
+      border-radius: 99px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .budget-row label {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .budget-row input[type=range] {
+      flex: 1;
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+
+    .budget-val {
+      font-size: 16px;
+      font-weight: 500;
+      min-width: 80px;
+      text-align: right;
+      color: var(--dark);
+    }
+
+    .gen-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      border-radius: 16px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gen-btn:hover {
+      background: #403630;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gen-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .gen-btn .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* AI RESULT */
+    .ai-result {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ai-result.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .result-header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .result-name-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--dark);
+    }
+
+    .result-name-th {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .result-desc {
+      font-size: 15px;
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    .result-mood {
+      display: inline-block;
+      font-size: 12px;
+      background: var(--lavender);
+      color: #4A2E8A;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .items-list {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      background: white;
+      transition: background 0.2s;
+    }
+
+    .item-row:hover {
+      background: #FAFAFA;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-emoji {
+      font-size: 28px;
+      background: var(--cream);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+
+    .item-name {
+      flex: 1;
+    }
+
+    .item-name-text {
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .item-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-qty {
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--cream);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    .item-price {
+      font-weight: 500;
+      color: var(--dark);
+      width: 60px;
+      text-align: right;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: var(--dark);
+      color: var(--cream);
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .suggestion-box {
+      border: 1px solid rgba(143, 175, 126, 0.3);
+      background: rgba(214, 235, 214, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 14px;
+      color: #2E6B2E;
+      margin-bottom: 24px;
+      line-height: 1.6;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .add-ai-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--sage);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .add-ai-btn:hover {
+      background: #7A9B6B;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ERROR */
+    .error-box {
+      background: #FEE8E8;
+      border: 1px solid #F5B0B0;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+      color: #8B2020;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .error-box.show {
+      display: block;
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-4px);
+      }
+
+      75% {
+        transform: translateX(4px);
+      }
+    }
+
+    /* PLACEHOLDER */
+    .ai-placeholder {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px;
+      color: var(--muted);
+      text-align: center;
+      gap: 16px;
+      border: 2px dashed rgba(226, 221, 213, 0.8);
+      border-radius: 24px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    /* CART DRAWER */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .cart-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: white;
+      z-index: 210;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.show {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream);
+    }
+
+    .cart-header h2 {
+      font-size: 20px;
+      font-weight: 500;
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    .cart-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .cart-close:hover {
+      color: var(--dark);
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .cart-item-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--cream);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .cart-item-type {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .cart-item-price {
+      font-weight: 500;
+      color: var(--sage);
+    }
+
+    .cart-item-remove {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #D32F2F;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 8px;
+    }
+
+    .cart-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--muted);
+      gap: 12px;
+      opacity: 0.7;
+    }
+
+    .cart-footer {
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .cart-subtotal {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--dark);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .checkout-btn:hover {
+      background: #403630;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .checkout-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* CHECKOUT MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .modal-overlay.show .modal {
+      transform: translateY(0);
+    }
+
+    .modal h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      margin-bottom: 24px;
+      color: var(--dark);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      color: var(--dark);
+      background: #FAFAFA;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: white;
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: none;
+    }
+
+    .delivery-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .delivery-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      background: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .delivery-card.selected {
+      border-color: var(--sage);
+      background: rgba(143, 175, 126, 0.1);
+      box-shadow: 0 0 0 1px var(--sage);
+    }
+
+    .delivery-card .icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .delivery-card .label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .delivery-card .sublabel {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .delivery-card .fee {
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 6px;
+      color: var(--sage);
+    }
+
+    .modal-summary {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px 0;
+      border: 1px solid var(--border);
+    }
+
+    .modal-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .modal-summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--dark);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      padding-top: 12px;
+      margin-top: 6px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn-cancel {
+      flex: 0.4;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 16px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-cancel:hover {
+      background: var(--cream);
+    }
+
+    .btn-confirm {
+      flex: 0.6;
+      padding: 16px;
+      background: var(--dark);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-confirm:hover {
+      background: #403630;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* SUCCESS */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .success-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .success-box {
+      background: white;
+      border-radius: 24px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+      transform: scale(0.95);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .success-overlay.show .success-box {
+      transform: scale(1);
+    }
+
+    .success-emoji {
+      font-size: 64px;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-20px);
+      }
+
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+
+    .success-num {
+      font-size: 15px;
+      color: var(--sage);
+      font-weight: 500;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      background: rgba(143, 175, 126, 0.1);
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    .success-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--dark);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .success-btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 48px;
+      font-size: 14px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--cream);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo" style="display: flex; align-items: center; gap: 12px;">
+      <img src="logo.jpg" alt="Saturday for Sunday Logo" style="height: 48px; width: auto; object-fit: contain;">
+      Saturday for Sunday
+    </div>
+    <ul class="nav-links">
+      <li><a href="#catalog">ช่อดอกไม้</a></li>
+      <li><a href="#ai-design">AI Designer</a></li>
+      <li><a href="#about">เกี่ยวกับเรา</a></li>
+    </ul>
+    <button class="nav-cart" onclick="openCart()">
+      🛍 ตะกร้า <span class="badge" id="cartCountBadge">0</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-tag">✦ Premium AI Flower Shop</div>
+      <h1 class="serif">ดอกไม้ที่<br><em>คุณออกแบบ</em><br>เอง</h1>
+      <p
+        style="font-size: 18px; color: var(--dark); font-weight: 500; font-style: italic; margin-bottom: 16px; line-height: 1.5;">
+        "Saturday for Sunday —<br>ส่งวันนี้ เพื่อให้คุณจำพรุ่งนี้ไปตลอด"</p>
+      <p>เพียงบอก AI ว่าต้องการอะไร — โอกาส สี หรือ งบประมาณ — เราจัดช่อดอกไม้สุดพิเศษที่ตรงใจคุณที่สุด
+        พร้อมส่งถึงประตูบ้าน</p>
+      <div class="btn-row">
+        <button class="btn-dark" onclick="document.getElementById('ai-design').scrollIntoView({behavior:'smooth'})">✨
+          ออกแบบด้วย AI</button>
+        <button class="btn-outline"
+          onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">ดูคอลเลกชัน</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-card">
+        <div class="card-tag">💬 ลูกค้า prompt</div>
+        <div class="card-prompt">"วันเกิดแฟน โทนชมพู หวานๆ งบ 800"</div>
+      </div>
+      <div class="float-card">
+        <div class="card-tag">✨ AI แนะนำ</div>
+        <div class="card-result">💐 Romantic Blush — กุหลาบชมพู + ลิลลี่ + เบบี้บรีธ · ฿790</div>
+      </div>
+      <div class="float-card">
+        <div class="card-tag">📦 จัดส่ง</div>
+        <div class="card-result">🏍 ส่งด่วน Grab Express · เลือกวันเวลาได้</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATALOG: READY MADE -->
+  <div class="section" id="catalog">
+    <div class="section-tag">คอลเลกชัน</div>
+    <div class="section-title serif">ช่อสำเร็จรูป & DIY Kit</div>
+    <div class="section-sub">ช่อสำเร็จรูป และ DIY Kit ที่จัดเตรียมด้วยความใส่ใจ</div>
+    <div class="product-grid" id="productGrid">
+      <div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--muted);">กำลังโหลดสินค้า...</div>
+    </div>
+  </div>
+
+  <!-- CATALOG: RAW FLOWERS -->
+  <div class="section" id="catalog-raw" style="padding-top:20px;">
+    <div class="section-tag">วัตถุดิบ</div>
+    <div class="section-title serif">ดอกไม้สดรายก้าน</div>
+    <div class="section-sub">เลือกซื้อดอกไม้สดที่คุณชื่นชอบไปจัดเอง หรือให้เราจัดให้</div>
+    <div class="product-grid" id="flowerGrid">
+      <div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--muted);">กำลังโหลดดอกไม้สด...</div>
+    </div>
+  </div>
+
+  <!-- AI DESIGNER -->
+  <div class="ai-wrapper" id="ai-design">
+    <div class="section">
+      <div class="section-tag">AI Designer</div>
+      <div class="section-title serif">บอก AI ว่าต้องการอะไร</div>
+      <div class="section-sub">พิมพ์ความต้องการของคุณให้ AI ช่วยคัดสรรดอกไม้ที่ใช่ ในงบที่คุณเลือก</div>
+
+      <div class="ai-grid">
+        <div class="prompt-box">
+          <textarea class="prompt-textarea" id="promptInput"
+            placeholder="เช่น: ช่อวันเกิดแฟน โทนชมพูหวานๆ งบ 800 บาท อยากให้ดูโรแมนติก..."></textarea>
+
+          <div style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:500;">ลองตัวอย่างเหล่านี้:</div>
+          <div class="prompt-examples">
+            <span class="prompt-chip" onclick="setPrompt('ช่อวันเกิดแฟน โทนชมพู หวานๆ งบ 800')">🎂 วันเกิด</span>
+            <span class="prompt-chip" onclick="setPrompt('ช่อแต่งงาน สีขาวนวล คลาสสิค งบ 1500')">💍 แต่งงาน</span>
+            <span class="prompt-chip" onclick="setPrompt('ช่อขอโทษ ดูจริงใจ ไม่หวือหวา งบ 600')">🙏 ขอโทษ</span>
+            <span class="prompt-chip" onclick="setPrompt('ช่อวาเลนไทน์ กุหลาบแดง ประทับใจ งบ 1000')">❤️ วาเลนไทน์</span>
+            <span class="prompt-chip" onclick="setPrompt('เยี่ยมไข้ สดชื่น สีเหลืองส้ม งบ 500')">🌻 เยี่ยมไข้</span>
+          </div>
+
+          <div class="budget-row">
+            <label>งบประมาณ:</label>
+            <input type="range" id="budgetRange" min="300" max="3000" value="800" step="100"
+              oninput="document.getElementById('budgetVal').textContent='฿'+Number(this.value).toLocaleString()">
+            <div class="budget-val" id="budgetVal">฿800</div>
+          </div>
+
+          <button class="gen-btn" id="genBtn" onclick="generateDesign()">
+            <span id="genBtnText">✨ ให้ AI จัดดอกไม้ให้เลย</span>
+          </button>
+
+          <div class="error-box" id="errorBox"></div>
+        </div>
+
+        <!-- AI RESULT -->
+        <div id="aiResult" class="ai-result">
+          <div class="result-header">
+            <div class="result-name-en serif" id="rNameEn">—</div>
+            <div class="result-name-th" id="rNameTh"></div>
+            <div class="result-desc" id="rDesc"></div>
+            <div class="result-mood" id="rMood"></div>
+          </div>
+
+          <div class="items-list" id="rItems"></div>
+
+          <div class="total-row">
+            <span>รวมราคาดอกไม้</span>
+            <span id="rTotal">฿0</span>
+          </div>
+
+          <div class="suggestion-box" id="rSuggestion" style="display:none;"></div>
+
+          <button class="add-ai-btn" onclick="addAiToCart()">เพิ่มลงตะกร้า →</button>
+        </div>
+
+        <!-- PLACEHOLDER -->
+        <div class="ai-placeholder" id="aiPlaceholder">
+          <div style="font-size:56px; opacity:0.8;">✨</div>
+          <div style="font-size:18px;font-weight:500;color:var(--dark);">AI พร้อมจัดช่อดอกไม้ให้คุณ</div>
+          <div style="font-size:15px;">พิมพ์ความต้องการแล้วกดปุ่มด้านซ้าย</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>🛍 ตะกร้าของคุณ</h2>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items will be injected here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>ยอดรวม</span>
+        <span id="cartSubtotal">฿0</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" onclick="openCheckoutFromCart()">ไปชำระเงิน →</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <h2 class="serif">📦 สั่งซื้อ</h2>
+
+      <div class="form-group">
+        <label>ชื่อผู้รับ *</label>
+        <input type="text" id="cName" placeholder="ชื่อ-นามสกุล">
+      </div>
+      <div class="form-group">
+        <label>เบอร์โทร *</label>
+        <input type="tel" id="cPhone" placeholder="08X-XXX-XXXX">
+      </div>
+      <div class="form-group">
+        <label>วิธีจัดส่ง</label>
+        <div class="delivery-cards">
+          <div class="delivery-card selected" data-method="express" data-fee="80" onclick="selectDelivery(this)">
+            <div class="icon">🏍</div>
+            <div class="label">ด่วน</div>
+            <div class="sublabel">Grab/LINE MAN</div>
+            <div class="fee">฿80</div>
+          </div>
+          <div class="delivery-card" data-method="scheduled" data-fee="50" onclick="selectDelivery(this)">
+            <div class="icon">🚐</div>
+            <div class="label">นัดส่ง</div>
+            <div class="sublabel">เลือกวันเวลา</div>
+            <div class="fee">฿50</div>
+          </div>
+          <div class="delivery-card" data-method="pickup" data-fee="0" onclick="selectDelivery(this)">
+            <div class="icon">🏪</div>
+            <div class="label">รับเอง</div>
+            <div class="sublabel">ที่ร้าน</div>
+            <div class="fee">ฟรี</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" id="deliveryDateGroup">
+        <label>วันจัดส่ง</label>
+        <input type="date" id="cDate" min="">
+      </div>
+      <div class="form-group" id="addressGroup">
+        <label>ที่อยู่จัดส่ง</label>
+        <textarea id="cAddress" placeholder="บ้านเลขที่ ถนน แขวง เขต กรุงเทพ"></textarea>
+      </div>
+      <div class="form-group">
+        <label>หมายเหตุ</label>
+        <input type="text" id="cNote" placeholder="เช่น ฝากไว้ที่ reception, แนบการ์ดอวยพรด้วย">
+      </div>
+
+      <div class="modal-summary" id="modalSummary">
+        <div class="modal-summary-row"><span>รวมสินค้า</span><span id="sumFlower">฿0</span></div>
+        <div class="modal-summary-row"><span>จัดส่ง</span><span id="sumDelivery">฿80</span></div>
+        <div class="modal-summary-total"><span>ยอดสุทธิ</span><span id="sumTotal">฿80</span></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel"
+          onclick="document.getElementById('checkoutModal').classList.remove('show')">ยกเลิก</button>
+        <button class="btn-confirm" onclick="submitOrder()">✅ ยืนยันสั่งซื้อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+      <div class="success-emoji">🌸</div>
+      <div class="success-title serif">สั่งซื้อสำเร็จ!</div>
+      <div class="success-num" id="successNum">เลขที่คำสั่งซื้อ: —</div>
+      <div style="font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.8;">ขอบคุณที่ไว้วางใจร้าน
+        Saturday for Sunday<br>เรากำลังเตรียมจัดดอกไม้ที่สวยที่สุดให้คุณค่ะ</div>
+      <button class="success-btn" onclick="closeSuccess()">กลับหน้าหลัก</button>
+    </div>
+  </div>
+
+  <!-- ABOUT US -->
+  <div class="section" id="about" style="text-align:center; padding-top:60px; padding-bottom:60px;">
+    <div class="section-tag">เกี่ยวกับเรา</div>
+    <div class="section-title serif">Saturday for Sunday Flower Shop</div>
+    <div class="section-sub" style="max-width:600px; margin:0 auto;">
+      <div
+        style="font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.4; color: var(--dark); margin-bottom: 16px; font-style: italic;">
+        เราไม่ได้ขายแค่ดอกไม้<br>"แต่เราขายความทรงจำ"
+      </div>
+      <div style="font-size: 16px; color: var(--sage); font-weight: 500; margin-bottom: 32px;">
+        ดอกไม้เหี่ยวได้ แต่ความรู้สึกตอนได้รับ - จะไม่มีวันจางหายไป
+      </div>
+      <div style="color: var(--muted); line-height: 1.8;">
+        ร้านดอกไม้รูปแบบใหม่ที่ผสานศิลปะการจัดดอกไม้เข้ากับเทคโนโลยี AI
+        เพื่อสร้างสรรค์ช่อดอกไม้ที่สวยงาม ตรงใจ และเป็นเอกลักษณ์สำหรับคุณในทุกโอกาสพิเศษ
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMISE BANNER -->
+  <div style="background: var(--dark); color: var(--cream); text-align: center; padding: 60px 20px; margin-top: 40px;">
+    <div class="serif" style="font-size: 32px; font-weight: 300; font-style: italic; line-height: 1.5;">
+      "ออกแบบเพื่อคุณ ส่งตรงเวลา<br>ทุกออร์เดอร์คือความตั้งใจ"
+    </div>
+  </div>
+
+  <footer>Saturday for Sunday Flower Shop · Premium Prototype · powered by Claude AI</footer>
+
+  <script>
+    const API = '';
+    let currentDesign = null;
+    let deliveryFee = 80;
+    let cart = []; // Global Cart State
+
+    // ── TOAST NOTIFICATION
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<span>✅</span> ${message}`;
+      container.appendChild(toast);
+
+      // Trigger animation
+      setTimeout(() => toast.classList.add('show'), 10);
+
+      // Remove after 3s
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ── LOAD PRODUCTS & FLOWERS
+    async function loadProducts() {
+      try {
+        // Load Products
+        const r = await fetch(`${API}/api/products`);
+        const { data } = await r.json();
+        const themes = { 'ชมพู': 'pt-pink', 'เหลือง': 'pt-yellow', 'เขียว': 'pt-green', 'ม่วง': 'pt-lavender', 'ขาว': 'pt-white', 'พาสเทล': 'pt-gold', 'custom': 'pt-lavender' };
+        const typeLabel = { ready: 'สำเร็จรูป', diy: 'DIY Kit', ai: 'AI Design' };
+        const typeBadge = { ready: 'badge-ready', diy: 'badge-diy', ai: 'badge-ai' };
+
+        const displayProducts = data.filter(p => p.type !== 'ai');
+
+        document.getElementById('productGrid').innerHTML = displayProducts.map(p => `
+      <div class="product-card" onclick="addCatalogToCart(${p.id}, '${p.name}', '${p.type}', ${p.price}, '${p.image_emoji}')">
+        <div class="product-thumb ${themes[p.color_theme] || 'pt-pink'}">
+          <span>${p.image_emoji}</span>
+          <span class="badge-type ${typeBadge[p.type]}">${typeLabel[p.type]}</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.description}</div>
+          <div class="product-foot">
+            <div class="product-price">฿${p.price.toLocaleString()}</div>
+            <button class="add-btn" onclick="event.stopPropagation();addCatalogToCart(${p.id}, '${p.name}', '${p.type}', ${p.price}, '${p.image_emoji}')">
+              เพิ่มลงตะกร้า +
+            </button>
+          </div>
+        </div>
+      </div>`).join('');
+
+        // Load Raw Flowers
+        const r2 = await fetch(`${API}/api/flowers`);
+        const res2 = await r2.json();
+        const flowers = res2.data;
+
+        document.getElementById('flowerGrid').innerHTML = flowers.map(f => {
+          // simple logic to map color to theme
+          let theme = 'pt-pink';
+          if (f.color_tags) {
+            if (f.color_tags.includes('เหลือง')) theme = 'pt-yellow';
+            else if (f.color_tags.includes('เขียว')) theme = 'pt-green';
+            else if (f.color_tags.includes('ขาว')) theme = 'pt-white';
+            else if (f.color_tags.includes('ม่วง')) theme = 'pt-lavender';
+          }
+          return `
+      <div class="product-card" onclick="addCatalogToCart(${f.id}, '${f.name_th}', 'raw', ${f.price_per}, '${f.emoji}')">
+        <div class="product-thumb ${theme}">
+          <span>${f.emoji}</span>
+          <span class="badge-type badge-diy">ดอกไม้สด</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${f.name_th} <span style="font-size:12px;color:var(--muted);font-weight:400;">(${f.name_en})</span></div>
+          <div class="product-desc" style="font-size:12px;color:var(--muted);">หน่วย: ${f.unit} • แท็ก: ${f.color_tags}</div>
+          <div class="product-foot">
+            <div class="product-price">฿${f.price_per.toLocaleString()}/${f.unit}</div>
+            <button class="add-btn" onclick="event.stopPropagation();addCatalogToCart(${f.id}, '${f.name_th}', 'raw', ${f.price_per}, '${f.emoji}')">
+              เพิ่มลงตะกร้า +
+            </button>
+          </div>
+        </div>
+      </div>`;
+        }).join('');
+
+      } catch (e) { console.error(e); }
+    }
+
+    // ── CART LOGIC
+    function updateCartUI() {
+      document.getElementById('cartCountBadge').textContent = cart.length;
+
+      const cartItemsContainer = document.getElementById('cartItems');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<div class="cart-empty"><div style="font-size:48px;opacity:0.5;">🛒</div><div>ตะกร้าสินค้าว่างเปล่า</div></div>`;
+        document.getElementById('cartSubtotal').textContent = '฿0';
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      let subtotal = 0;
+
+      cartItemsContainer.innerHTML = cart.map((item, index) => {
+        const price = item.cart_type === 'ai' ? item.total_price : item.price;
+        subtotal += price;
+        const name = item.cart_type === 'ai' ? (item.bouquet_name_th || 'ช่อดอกไม้ AI') : item.name;
+        const emoji = item.cart_type === 'ai' ? '✨' : (item.emoji || '💐');
+        const typeLabel = item.cart_type === 'ai' ? 'AI Design' : (item.cart_type === 'diy' ? 'DIY Kit' : (item.cart_type === 'raw' ? 'ดอกไม้สด' : 'สำเร็จรูป'));
+
+        return `
+      <div class="cart-item">
+        <div class="cart-item-icon">${emoji}</div>
+        <div class="cart-item-details">
+          <div class="cart-item-title">${name}</div>
+          <div class="cart-item-type">${typeLabel}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="cart-item-price">฿${price.toLocaleString()}</div>
+            <button class="cart-item-remove" onclick="removeFromCart(${index})">ลบ</button>
+          </div>
+        </div>
+      </div>
+    `;
+      }).join('');
+
+      document.getElementById('cartSubtotal').textContent = '฿' + subtotal.toLocaleString();
+    }
+
+    function addCatalogToCart(id, name, type, price, emoji) {
+      cart.push({ id: Date.now(), product_id: id, name, cart_type: type, price, emoji });
+      updateCartUI();
+      showToast('เพิ่ม ' + name + ' ลงตะกร้าแล้ว');
+    }
+
+    function addAiToCart() {
+      if (!currentDesign) return;
+      cart.push({ ...currentDesign, cart_type: 'ai', id: Date.now() });
+      updateCartUI();
+      showToast('เพิ่มช่อดอกไม้ AI ลงตะกร้าแล้ว');
+
+      // Reset AI designer
+      currentDesign = null;
+      document.getElementById('aiResult').classList.remove('show');
+      setTimeout(() => {
+        document.getElementById('aiPlaceholder').style.display = 'flex';
+        document.getElementById('promptInput').value = '';
+      }, 400);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.add('show');
+      document.getElementById('cartDrawer').classList.add('show');
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('show');
+      document.getElementById('cartDrawer').classList.remove('show');
+    }
+
+    // ── AI DESIGN
+    function setPrompt(text) {
+      const input = document.getElementById('promptInput');
+      input.value = text;
+      input.focus();
+    }
+
+    async function generateDesign() {
+      const prompt = document.getElementById('promptInput').value.trim();
+      const budget = document.getElementById('budgetRange').value;
+      const errBox = document.getElementById('errorBox');
+      errBox.classList.remove('show');
+
+      if (!prompt) { errBox.textContent = 'กรุณาพิมพ์ความต้องการก่อนนะคะ'; errBox.classList.add('show'); return; }
+
+      const btn = document.getElementById('genBtn');
+      const btnText = document.getElementById('genBtnText');
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="spinner"></span> AI กำลังจัดช่อดอกไม้...';
+
+      document.getElementById('aiResult').classList.remove('show');
+      document.getElementById('aiPlaceholder').style.display = 'flex';
+
+      try {
+        const r = await fetch(`${API}/api/ai-design`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, budget: parseInt(budget) })
+        });
+        const { success, data, error } = await r.json();
+        if (!success) throw new Error(error);
+
+        currentDesign = data;
+        renderResult(data);
+
+      } catch (e) {
+        errBox.textContent = '❌ ' + e.message;
+        errBox.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = '✨ ให้ AI จัดดอกไม้ให้เลย';
+      }
+    }
+
+    function renderResult(d) {
+      document.getElementById('rNameEn').textContent = d.bouquet_name || '—';
+      document.getElementById('rNameTh').textContent = d.bouquet_name_th || '';
+      document.getElementById('rDesc').textContent = d.description || '';
+      document.getElementById('rMood').innerHTML = '✦ ' + (d.mood || d.occasion || '');
+      document.getElementById('rTotal').textContent = '฿' + (d.total_price || 0).toLocaleString();
+
+      const roleLabel = { main: 'หลัก', accent: 'เสริม', filler: 'ตกแต่ง' };
+      document.getElementById('rItems').innerHTML = (d.items || []).map(it => `
+    <div class="item-row">
+      <div class="item-emoji">${it.emoji || '🌸'}</div>
+      <div class="item-name">
+        <div class="item-name-text">${it.name_th}</div>
+        <div class="item-role">${roleLabel[it.role] || it.role || ''}</div>
+      </div>
+      <div class="item-qty">${it.qty} ${it.unit}</div>
+      <div class="item-price">฿${(it.subtotal || 0).toLocaleString()}</div>
+    </div>`).join('');
+
+      const sug = document.getElementById('rSuggestion');
+      if (d.suggestion) { sug.innerHTML = '<div>💡</div><div>' + d.suggestion + '</div>'; sug.style.display = 'flex'; }
+      else { sug.style.display = 'none'; }
+
+      document.getElementById('aiPlaceholder').style.display = 'none';
+      document.getElementById('aiResult').classList.add('show');
+    }
+
+    // ── CHECKOUT
+    function openCheckoutFromCart() {
+      if (cart.length === 0) return;
+      closeCart();
+
+      updateCheckoutSummary();
+      const d = new Date(); d.setDate(d.getDate() + 1);
+      document.getElementById('cDate').min = d.toISOString().split('T')[0];
+      document.getElementById('cDate').value = d.toISOString().split('T')[0];
+      document.getElementById('checkoutModal').classList.add('show');
+    }
+
+    function selectDelivery(el) {
+      document.querySelectorAll('.delivery-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      deliveryFee = parseInt(el.dataset.fee);
+      const pickup = el.dataset.method === 'pickup';
+      document.getElementById('addressGroup').style.display = pickup ? 'none' : 'block';
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.cart_type === 'ai' ? item.total_price : item.price), 0);
+      document.getElementById('sumFlower').textContent = '฿' + subtotal.toLocaleString();
+      document.getElementById('sumDelivery').textContent = deliveryFee > 0 ? '฿' + deliveryFee : 'ฟรี';
+      document.getElementById('sumTotal').textContent = '฿' + (subtotal + deliveryFee).toLocaleString();
+    }
+
+    async function submitOrder() {
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      if (!name || !phone) { alert('กรุณากรอกชื่อและเบอร์โทรนะคะ'); return; }
+
+      const deliveryCard = document.querySelector('.delivery-card.selected');
+      const method = deliveryCard?.dataset.method || 'express';
+
+      // Find if there is an AI prompt from current cart
+      const aiItems = cart.filter(i => i.cart_type === 'ai');
+      const aiPrompt = aiItems.length > 0 ? document.getElementById('promptInput').value : '';
+
+      const body = {
+        customer_name: name,
+        customer_phone: phone,
+        customer_address: document.getElementById('cAddress').value,
+        delivery_method: method,
+        delivery_date: document.getElementById('cDate').value,
+        delivery_fee: deliveryFee,
+        ai_prompt: aiPrompt,
+        cart: cart, // Send full cart to backend
+        note: document.getElementById('cNote').value
+      };
+
+      try {
+        const r = await fetch(`${API}/api/orders`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        });
+        const { success, data, error } = await r.json();
+        if (!success) throw new Error(error);
+
+        document.getElementById('checkoutModal').classList.remove('show');
+        document.getElementById('successNum').textContent = 'เลขที่คำสั่งซื้อ: ' + data.order_number;
+        document.getElementById('successOverlay').classList.add('show');
+
+        // Clear cart
+        cart = [];
+        updateCartUI();
+      } catch (e) {
+        alert('เกิดข้อผิดพลาด: ' + e.message);
+      }
+    }
+
+    function closeSuccess() {
+      document.getElementById('successOverlay').classList.remove('show');
+    }
+
+    // ── INIT
+    loadProducts();
+    updateCartUI();
+  </script>
+</body>
+
+</html>

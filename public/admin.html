@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saturday for Sunday — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --dark: #2C2520;
+      --sage: #8FAF7E;
+      --cream: #F5F0E8;
+      --border: #E2DDD5;
+      --muted: #7A7268;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: #F0EDE8;
+      color: var(--dark);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 24px 0;
+    }
+
+    .logo {
+      font-size: 20px;
+      padding: 0 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.15s;
+      border-radius: 0;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .nav-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .main {
+      padding: 28px 32px;
+      overflow-y: auto;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    /* STAT CARDS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stat-green {
+      color: #2E6B2E;
+    }
+
+    .stat-orange {
+      color: #A05010;
+    }
+
+    /* ORDERS TABLE */
+    .card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ftab {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .ftab.active {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 14px;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #FAFAF8;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    .s-pending {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .s-confirmed {
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+
+    .s-preparing {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .s-delivering {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .s-delivered {
+      background: #F0FDF4;
+      color: #14532D;
+    }
+
+    .s-cancelled {
+      background: #FEE2E2;
+      color: #7F1D1D;
+    }
+
+    .type-badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .t-ai {
+      background: #EDE9FE;
+      color: #5B21B6;
+    }
+
+    .t-ready {
+      background: #F5F0E8;
+      color: var(--muted);
+    }
+
+    .t-diy {
+      background: #D6EBD6;
+      color: #2E6B2E;
+    }
+
+    /* STATUS SELECTOR */
+    select.status-sel {
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* INVENTORY */
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .inv-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .inv-name {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .inv-price {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .inv-stock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stock-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .stock-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--sage);
+      transition: width 0.3s;
+    }
+
+    .stock-fill.low {
+      background: #EF9F27;
+    }
+
+    .stock-fill.out {
+      background: #E24B4A;
+    }
+
+    .stock-num {
+      font-size: 12px;
+      font-weight: 500;
+      min-width: 30px;
+      text-align: right;
+    }
+
+    .inv-toggle {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toggle {
+      width: 34px;
+      height: 18px;
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .toggle.on {
+      background: var(--sage);
+    }
+
+    .toggle.off {
+      background: #D3D1C7;
+    }
+
+    /* REFRESH */
+    .refresh-btn {
+      font-size: 13px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .refresh-btn:hover {
+      background: var(--cream);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+        <img src="logo.jpg" alt="Logo" style="height: 32px; width: auto; object-fit: contain; border-radius: 50%;">
+        Saturday for Sunday Admin
+      </div>
+      <div class="nav-item active" onclick="showSection('dashboard',this)">
+        <div class="dot"></div> Dashboard
+      </div>
+      <div class="nav-item" onclick="showSection('orders',this)">
+        <div class="dot"></div> คำสั่งซื้อ
+      </div>
+      <div class="nav-item" onclick="showSection('inventory',this)">
+        <div class="dot"></div> สต็อกดอกไม้
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.1);margin:20px 0 16px;"></div>
+      <div class="nav-item" onclick="window.open('/', '_blank')">
+        <div class="dot"></div> หน้าร้าน ↗
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- DASHBOARD -->
+      <div id="sec-dashboard" class="section active">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <div class="page-title">📊 Dashboard</div>
+          <button class="refresh-btn" onclick="loadStats();loadRecentOrders()">🔄 รีเฟรช</button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card">
+            <div class="stat-label">Order วันนี้</div>
+            <div class="stat-value" id="s-today">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">รอดำเนินการ</div>
+            <div class="stat-value stat-orange" id="s-pending">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">รายได้วันนี้</div>
+            <div class="stat-value stat-green" id="s-revenue">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Order ทั้งหมด</div>
+            <div class="stat-value" id="s-total">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Order ล่าสุด</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>เลข Order</th>
+                <th>ลูกค้า</th>
+                <th>ประเภท</th>
+                <th>ราคา</th>
+                <th>สถานะ</th>
+                <th>วันที่</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersBody">
+              <tr>
+                <td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">กำลังโหลด...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div id="sec-orders" class="section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <div class="page-title">📋 คำสั่งซื้อทั้งหมด</div>
+          <button class="refresh-btn" onclick="loadOrders(currentStatusFilter)">🔄 รีเฟรช</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Orders</div>
+            <div class="filter-tabs">
+              <div class="ftab active" onclick="loadOrders('');setFilter(this)">ทั้งหมด</div>
+              <div class="ftab" onclick="loadOrders('pending');setFilter(this)">รอดำเนินการ</div>
+              <div class="ftab" onclick="loadOrders('confirmed');setFilter(this)">ยืนยันแล้ว</div>
+              <div class="ftab" onclick="loadOrders('preparing');setFilter(this)">กำลังจัด</div>
+              <div class="ftab" onclick="loadOrders('delivering');setFilter(this)">กำลังส่ง</div>
+              <div class="ftab" onclick="loadOrders('delivered');setFilter(this)">ส่งแล้ว</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>เลข Order</th>
+                <th>ลูกค้า</th>
+                <th>โทร</th>
+                <th>ประเภท</th>
+                <th>รายการสินค้า</th>
+                <th>ราคา</th>
+                <th>ส่ง</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr>
+                <td colspan="8" style="text-align:center;padding:24px;color:var(--muted);">กำลังโหลด...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div id="sec-inventory" class="section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <div class="page-title">🌿 สต็อกดอกไม้</div>
+          <button class="refresh-btn" onclick="loadInventory()">🔄 รีเฟรช</button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">วัตถุดิบทั้งหมด</div>
+          </div>
+          <div class="inv-grid" id="invGrid">
+            <div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);">กำลังโหลด...</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let currentStatusFilter = '';
+
+    function showSection(id, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('sec-' + id).classList.add('active');
+      el.classList.add('active');
+      if (id === 'dashboard') { loadStats(); loadRecentOrders(); }
+      if (id === 'orders') { loadOrders(currentStatusFilter); }
+      if (id === 'inventory') { loadInventory(); }
+    }
+
+    function setFilter(el) {
+      document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    const statusLabel = { pending: 'รอดำเนินการ', confirmed: 'ยืนยันแล้ว', preparing: 'กำลังจัด', delivering: 'กำลังส่ง', delivered: 'ส่งแล้ว', cancelled: 'ยกเลิก' };
+    const deliveryLabel = { express: 'ด่วน', scheduled: 'นัดส่ง', pickup: 'รับเอง' };
+
+    // ── STATS
+    async function loadStats() {
+      const { data } = await fetch('/api/stats').then(r => r.json());
+      document.getElementById('s-today').textContent = data.today_orders;
+      document.getElementById('s-pending').textContent = data.pending;
+      document.getElementById('s-revenue').textContent = '฿' + Math.round(data.today_revenue).toLocaleString();
+      document.getElementById('s-total').textContent = data.total_orders;
+    }
+
+    // ── RECENT ORDERS (dashboard)
+    async function loadRecentOrders() {
+      const { data } = await fetch('/api/orders?limit=8').then(r => r.json());
+      renderOrderRows('recentOrdersBody', data, false);
+    }
+
+    // ── ALL ORDERS
+    async function loadOrders(status) {
+      currentStatusFilter = status;
+      const url = '/api/orders?limit=100' + (status ? '&status=' + status : '');
+      const { data } = await fetch(url).then(r => r.json());
+      renderOrderRows('ordersBody', data, true);
+    }
+
+    function renderOrderRows(tbodyId, orders, showFull) {
+      const tbody = document.getElementById(tbodyId);
+      if (!orders.length) { tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted);">ไม่มีคำสั่งซื้อ</td></tr>'; return; }
+      tbody.innerHTML = orders.map(o => {
+        const dt = new Date(o.created_at);
+        const dateStr = `${dt.getDate()}/${dt.getMonth() + 1} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+
+        // Parse cart items from ai_result if possible
+        let itemsHtml = '<span style="color:var(--muted)">' + (o.ai_prompt || '—') + '</span>';
+        if (showFull && o.ai_result) {
+          try {
+            const cart = JSON.parse(o.ai_result);
+            if (Array.isArray(cart)) {
+              itemsHtml = cart.map(c => {
+                const name = c.cart_type === 'ai' ? (c.bouquet_name_th || 'ช่อ AI') : c.name;
+                return `<div style="margin-bottom:2px">• ${name}</div>`;
+              }).join('');
+            }
+          } catch (e) { }
+        }
+
+        return showFull ? `
+      <tr>
+        <td style="font-weight:500;font-size:12px;">${o.order_number}</td>
+        <td>${o.customer_name}</td>
+        <td style="color:var(--muted);">${o.customer_phone}</td>
+        <td><span class="type-badge t-${o.type}">${o.type.toUpperCase()}</span></td>
+        <td style="max-width:200px;font-size:12px;">${itemsHtml}</td>
+        <td style="font-weight:500;">฿${Math.round(o.total).toLocaleString()}</td>
+        <td style="font-size:12px;">${deliveryLabel[o.delivery_method] || o.delivery_method}</td>
+        <td>
+          <select class="status-sel" onchange="updateStatus(${o.id},this.value)">
+            ${['pending', 'confirmed', 'preparing', 'delivering', 'delivered', 'cancelled']
+            .map(s => `<option value="${s}" ${s === o.status ? 'selected' : ''}>${statusLabel[s]}</option>`).join('')}
+          </select>
+        </td>
+      </tr>` : `
+      <tr>
+        <td style="font-weight:500;font-size:12px;">${o.order_number}</td>
+        <td>${o.customer_name}</td>
+        <td><span class="type-badge t-${o.type}">${o.type.toUpperCase()}</span></td>
+        <td style="font-weight:500;">฿${Math.round(o.total).toLocaleString()}</td>
+        <td><span class="status-badge s-${o.status}">${statusLabel[o.status] || o.status}</span></td>
+        <td style="color:var(--muted);font-size:12px;">${dateStr}</td>
+      </tr>`;
+      }).join('');
+    }
+
+    async function updateStatus(id, status) {
+      await fetch(`/api/orders/${id}/status`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+    }
+
+    // ── INVENTORY
+    async function loadInventory() {
+      const { data } = await fetch('/api/inventory').then(r => r.json());
+      document.getElementById('invGrid').innerHTML = data.map(f => {
+        const pct = Math.min(100, (f.stock_qty / 80) * 100);
+        const cls = f.stock_qty < 10 ? 'out' : f.stock_qty < 25 ? 'low' : '';
+        return `
+    <div class="inv-card" id="inv-${f.id}">
+      <div class="inv-name">${f.emoji} ${f.name_th}</div>
+      <div class="inv-price">฿${f.price_per}/${f.unit} · ${f.color_tags}</div>
+      <div class="inv-stock">
+        <div class="stock-bar"><div class="stock-fill ${cls}" style="width:${pct}%"></div></div>
+        <div class="stock-num ${cls ? '' : ''}">
+          <input type="number" value="${f.stock_qty}" min="0" max="999"
+            style="width:48px;border:1px solid var(--border);border-radius:4px;padding:2px 4px;font-size:12px;text-align:right;"
+            onchange="updateStock(${f.id},this.value,${f.in_stock})">
+        </div>
+      </div>
+      <div class="inv-toggle">
+        <span>${f.in_stock ? '✅ มีจำหน่าย' : '❌ หมดสต็อก'}</span>
+        <button class="toggle ${f.in_stock ? 'on' : 'off'}" onclick="toggleStock(${f.id},${f.in_stock},this)"></button>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    async function updateStock(id, qty, inStock) {
+      await fetch(`/api/inventory/${id}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stock_qty: parseInt(qty), in_stock: inStock })
+      });
+    }
+
+    async function toggleStock(id, current, btn) {
+      const newVal = current ? 0 : 1;
+      await fetch(`/api/inventory/${id}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stock_qty: 10, in_stock: newVal })
+      });
+      btn.className = 'toggle ' + (newVal ? 'on' : 'off');
+      btn.closest('.inv-card').querySelector('.inv-toggle span').textContent = newVal ? '✅ มีจำหน่าย' : '❌ หมดสต็อก';
+    }
+
+    // INIT
+    loadStats();
+    loadRecentOrders();
+  </script>
+</body>
+
+</html>
