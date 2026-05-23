@@ -3,7 +3,7 @@ import os
 import random
 from datetime import datetime
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'flower_shop.db')
+DB_PATH = os.environ.get('DB_PATH', os.path.join(os.path.dirname(__file__), 'flower_shop.db'))
 
 def dict_factory(cursor, row):
     d = {}
